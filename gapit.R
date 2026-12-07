@@ -8,11 +8,12 @@ trait <- args[2]
 geno  <- if (length(args) >= 3) args[3] else
          file.path(base, "genotype/LxO_0.05MAF_MF20_renamed.hmp.txt")
 tag   <- if (length(args) >= 4) args[4] else "full"
-stopifnot(model %in% c("GLM","MLM","FarmCPU","Blink"),
-          trait %in% c("Severity_2023","Incidence_2023","Zn_2023","Severity_2024","Incidence_2024","SPAD_2024","Zn_2024","Severity_2025","Incidence_2025","SPAD_2025","Zn_2025","Severity_2026","Incidence_2026","SPAD_2026","Zn_2026","Zn_mean_23_26","Zn_stdev_23_26","Zn_CV","log_transformed_Zn","Zn_BLUE","BLUE_SE","Zn_BLUP"))
+stopifnot(model %in% c("GLM", "MLM", "FarmCPU"),
+          trait %in% c("2024_ls", "2024_ns", "2025_ns", "2026_ns",
+                       "2024_ls_lg", "2024_ns_lg", "2025_ns_lg", "2026_ns_lg"))
 
 # ---- Phenotypes ----
-myY <- read.csv(file.path(base, "phenotype/khyathi_zn.csv"),
+myY <- read.csv(file.path(base, "phenotype/LaxOa_scab_phenotypes.csv"),
                 header = TRUE, check.names = FALSE)
 stopifnot(all(c("taxa", trait) %in% names(myY)))
 

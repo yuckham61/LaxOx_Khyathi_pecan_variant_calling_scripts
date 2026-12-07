@@ -3,7 +3,7 @@ library(GAPIT)
 
 nthreads <- as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1"))
 
-myY <- read.csv("phenotype/Bud_break_phenotypes.csv", header = TRUE, check.names = FALSE)
+myY <- read.csv("phenotype/LaxOa_scab_phenotypes.csv", header = TRUE, check.names = FALSE)
 
 myG <- fread("genotype/LxO_0.05MAF_MF20_renamed.hmp.txt",
              header = FALSE, data.table = FALSE, nThread = nthreads)
